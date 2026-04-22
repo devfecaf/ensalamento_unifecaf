@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ensalamento EAD — UniFECAF</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy:    #1C1C1C;
+    --teal:    #2E7D32;
+    --teal-lt: #E8F5E9;
+    --teal-md: #A5D6A7;
+    --coral:   #1B5E20;
+    --coral-lt:#E8F5E9;
+    --amber:   #1B5E20;
+    --amber-lt:#E8F5E9;
+    --purple:  #1C1C1C;
+    --purple-lt:#F5F5F5;
+    --gray:    #64748B;
+    --gray-lt: #F7F7F7;
+    --border:  #E8E8E8;
+    --text:    #1C1C1C;
+    --text-2:  #666666;
+    --white:   #FFFFFF;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--gray-lt);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--navy);
+    padding: 0 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+    border-bottom: 3px solid var(--teal);
+  }
+  .logo {
+    color: white;
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: 0.01em;
+  }
+  .logo span { color: var(--teal-md); }
+  nav { display: flex; gap: 0; }
+  nav a {
+    color: rgba(255,255,255,0.65);
+    text-decoration: none;
+    font-size: 13px;
+    padding: 0 14px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    border-bottom: 2px solid transparent;
+    transition: color 0.15s, border-color 0.15s;
+    margin-bottom: -2px;
+  }
+  nav a:hover, nav a.active { color: white; border-bottom-color: var(--teal-md); }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--navy);
+    padding: 3rem 2rem 2.5rem;
+    text-align: center;
+  }
+  .hero h1 {
+    color: white;
+    font-size: 2rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+  .hero h1 span { color: #9FE1CB; }
+  .hero p { color: rgba(255,255,255,0.6); font-size: 14px; }
+
+  /* ── LAYOUT ── */
+  .container { max-width: 960px; margin: 0 auto; padding: 0 1.5rem; }
+  section { padding: 2.5rem 0; }
+  section + section { border-top: 1px solid var(--border); }
+
+  h2 {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  h2 .badge {
+    background: #2E7D32;
+    color: white;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 2px 10px;
+    border-radius: 20px;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.03em;
+  }
+
+  /* ── CONCEITOS ── */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+  }
+  .card {
+    background: white;
+    border: 0.5px solid var(--border);
+    border-radius: 12px;
+    padding: 1.25rem;
+    border-top: 3px solid #2E7D32;
+  }
+  .card.coral { border-top-color: var(--coral); }
+  .card.amber { border-top-color: var(--amber); }
+  .card.purple { border-top-color: var(--purple); }
+  .card-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 6px;
+    font-family: 'DM Mono', monospace;
+  }
+  .card.coral .card-label { color: var(--coral); }
+  .card.amber .card-label { color: var(--amber); }
+  .card.purple .card-label { color: var(--purple); }
+  .card p { font-size: 13px; color: var(--text-2); line-height: 1.5; }
+
+  /* ── TABELAS ── */
+  .tab-controls {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    padding: 6px 16px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    background: white;
+    color: var(--text-2);
+    font-size: 13px;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.15s;
+  }
+  .tab-btn:hover { border-color: #2E7D32; color: #2E7D32; }
+  .tab-btn.active { background: #2E7D32; color: white; border-color: #2E7D32; }
+
+  .table-wrap { overflow-x: auto; border-radius: 12px; border: 0.5px solid var(--border); }
+  table { width: 100%; border-collapse: collapse; background: white; font-size: 13px; }
+  thead th {
+    background: #1C1C1C;
+    color: white;
+    padding: 10px 14px;
+    text-align: center;
+    font-weight: 500;
+    font-size: 12px;
+    letter-spacing: 0.04em;
+  }
+  thead th:first-child { text-align: left; }
+  tbody td {
+    padding: 9px 14px;
+    text-align: center;
+    border-bottom: 0.5px solid var(--border);
+  }
+  tbody td:first-child { text-align: left; font-weight: 500; color: var(--navy); }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover td { background: var(--gray-lt); }
+
+  .cell-active {
+    background: #E8F5E9;
+    color: #1B5E20;
+    font-weight: 500;
+    border-radius: 6px;
+    padding: 4px 8px;
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+  }
+  .cell-active.coral {
+    background: var(--coral-lt);
+    color: #712B13;
+  }
+  .cell-active.amber {
+    background: var(--amber-lt);
+    color: #1B5E20;
+  }
+  .cell-empty { color: #CBD5E1; font-size: 16px; }
+
+  /* ── FLUXOGRAMA ── */
+  .flow-wrap {
+    background: white;
+    border: 0.5px solid var(--border);
+    border-radius: 12px;
+    padding: 2rem;
+    overflow-x: auto;
+  }
+  .flow-steps {
+    display: flex;
+    align-items: flex-start;
+    gap: 0;
+    min-width: 600px;
+  }
+  .flow-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+  }
+  .flow-node {
+    background: #E8F5E9;
+    border: 1.5px solid #2E7D32;
+    border-radius: 10px;
+    padding: 12px 10px;
+    text-align: center;
+    width: 100%;
+    cursor: pointer;
+    transition: all 0.15s;
+    position: relative;
+  }
+  .flow-node:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(46,125,50,0.15); }
+  .flow-node.coral { background: var(--coral-lt); border-color: var(--coral); }
+  .flow-node.coral:hover { box-shadow: 0 4px 12px rgba(216,90,48,0.15); }
+  .flow-node.amber { background: var(--amber-lt); border-color: var(--amber); }
+  .flow-node.purple { background: var(--purple-lt); border-color: var(--purple); }
+  .flow-node.navy { background: var(--navy); border-color: var(--navy); }
+  .flow-node-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    color: #2E7D32;
+    margin-bottom: 4px;
+    letter-spacing: 0.05em;
+  }
+  .flow-node.coral .flow-node-num { color: var(--coral); }
+  .flow-node.amber .flow-node-num { color: var(--amber); }
+  .flow-node.purple .flow-node-num { color: var(--purple); }
+  .flow-node.navy .flow-node-num { color: #9FE1CB; }
+  .flow-node-title {
+    font-size: 12px;
+    font-weight: 600;
+    color: #1B5E20;
+    line-height: 1.3;
+  }
+  .flow-node.coral .flow-node-title { color: #712B13; }
+  .flow-node.amber .flow-node-title { color: #633806; }
+  .flow-node.purple .flow-node-title { color: #26215C; }
+  .flow-node.navy .flow-node-title { color: white; }
+  .flow-node-sub {
+    font-size: 11px;
+    color: #1B5E20;
+    margin-top: 3px;
+    line-height: 1.3;
+  }
+  .flow-node.coral .flow-node-sub { color: #993C1D; }
+  .flow-node.amber .flow-node-sub { color: #854F0B; }
+  .flow-node.purple .flow-node-sub { color: #534AB7; }
+  .flow-node.navy .flow-node-sub { color: rgba(255,255,255,0.7); }
+
+  .flow-arrow {
+    flex-shrink: 0;
+    display: flex;
+    align-items: flex-start;
+    padding-top: 22px;
+    color: #CBD5E1;
+    font-size: 18px;
+  }
+
+  .flow-detail {
+    margin-top: 1.25rem;
+    background: var(--gray-lt);
+    border: 0.5px solid var(--border);
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+    font-size: 13px;
+    color: var(--text-2);
+    line-height: 1.6;
+    display: none;
+  }
+  .flow-detail.visible { display: block; }
+  .flow-detail strong { color: var(--navy); }
+
+  /* ── NOTA ── */
+  .nota {
+    background: #F1F8F1;
+    border: 1px solid #2E7D32;
+    border-radius: 10px;
+    padding: 0.875rem 1.25rem;
+    font-size: 13px;
+    color: #1B5E20;
+    margin-top: 1rem;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .nota-icon { flex-shrink: 0; font-size: 14px; margin-top: 1px; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--navy);
+    color: rgba(255,255,255,0.45);
+    font-size: 12px;
+    text-align: center;
+    padding: 1.25rem;
+    margin-top: 2rem;
+    border-top: 2px solid var(--teal);
+  }
+
+  /* ── TABS content ── */
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  /* ── HIGHLIGHT ROW ── */
+  .highlight-note {
+    font-size: 12px;
+    margin-top: 0.75rem;
+    padding: 0.5rem 0.75rem;
+    background: #F5F5F5;
+    border-radius: 8px;
+    color: #555555;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo" style="display:flex;align-items:center;gap:12px;">
+    <img src="https://www.unifecaf.com.br/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Flogo-color-white.9126269b.webp&w=256&q=90" alt="UniFECAF" style="height:28px;width:auto;display:block;" onerror="this.style.display='none';document.getElementById('logo-text').style.display='block'">
+    <span id="logo-text" style="display:none;color:white;font-weight:700;font-size:16px;letter-spacing:0.02em;">UniFECAF</span>
+    <span style="color:rgba(255,255,255,0.35);font-size:13px;font-weight:300;">·</span>
+    <span style="color:rgba(255,255,255,0.75);font-size:13px;">Ensalamento EAD</span>
+  </div>
+  <nav>
+    <a href="#conceitos" class="active">Conceitos</a>
+    <a href="#semestres">Semestres</a>
+    <a href="#fase-extra">Fase extra</a>
+    <a href="#processo">Processo</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <h1>Guia de <span>Ensalamento</span></h1>
+  <p>Referência interna para funcionários dos polos · Cursos EAD e Semipresenciais</p>
+</div>
+
+<div class="container">
+
+  <!-- CONCEITOS -->
+  <section id="conceitos">
+    <h2>Como funciona <span class="badge">visão geral</span></h2>
+    <div class="cards-grid">
+      <div class="card">
+        <div class="card-label">Ingressos</div>
+        <p>Alunos entram todo mês — de janeiro a junho (1º ciclo) ou de julho a dezembro (2º ciclo).</p>
+      </div>
+      <div class="card">
+        <div class="card-label">Disciplinas</div>
+        <p>1 disciplina por mês. Todos os alunos do mesmo ciclo cursam a disciplina do mês juntos, na mesma turma.</p>
+      </div>
+      <div class="card coral">
+        <div class="card-label">Turmas separadas</div>
+        <p>Veteranos e novatos nunca compartilham turma — estão sempre em disciplinas diferentes no mesmo período.</p>
+      </div>
+      <div class="card purple">
+        <div class="card-label">Ensalamento</div>
+        <p>Turmas são definidas pela <strong>sede</strong>. Os dias, horários e locais das aulas são definidos pelo próprio <strong>polo</strong>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEMESTRES -->
+  <section id="semestres">
+    <h2>Progressão por curso <span class="badge">interativo</span></h2>
+
+    <div class="nota" style="margin-bottom:1rem;">
+      <span class="nota-icon">ℹ</span>
+      <span>As tabelas abaixo são <strong>exemplos ilustrativos</strong> para ajudar a entender a lógica do ensalamento. Os números de disciplinas reais variam conforme o currículo de cada curso.</span>
+    </div>
+
+    <div style="margin-bottom:0.75rem;">
+      <p style="font-size:12px; color:var(--text-2); margin-bottom:0.5rem; font-weight:500; letter-spacing:0.03em; text-transform:uppercase; font-family:'DM Mono',monospace;">1. Escolha o curso</p>
+      <div class="tab-controls" id="course-btns">
+        <button class="tab-btn active" onclick="selectCourse(4,this)">4 semestres</button>
+        <button class="tab-btn" onclick="selectCourse(5,this)">5 semestres</button>
+        <button class="tab-btn" onclick="selectCourse(6,this)">6 semestres</button>
+        <button class="tab-btn" onclick="selectCourse(8,this)">8 semestres</button>
+        <button class="tab-btn" onclick="selectCourse(10,this)">10 semestres</button>
+      </div>
+    </div>
+
+    <div style="margin-bottom:1rem;">
+      <p style="font-size:12px; color:var(--text-2); margin-bottom:0.5rem; font-weight:500; letter-spacing:0.03em; text-transform:uppercase; font-family:'DM Mono',monospace;">2. Selecione o semestre</p>
+      <div class="tab-controls" id="sem-btns"></div>
+    </div>
+
+    <div id="sem-table"></div>
+  </section>
+
+  <!-- FASE EXTRA -->
+  <section id="fase-extra">
+    <h2>Fase extra <span class="badge">pós-conclusão</span></h2>
+    <div class="nota" style="margin-bottom:1rem;">
+      <span class="nota-icon">ℹ</span>
+      <span>Exemplo ilustrativo. A fase extra ocorre após o último semestre regular e concentra as disciplinas iniciais que o aluno não cursou por ter ingressado após janeiro ou julho.</span>
+    </div>
+    <div style="margin-bottom:0.75rem;">
+      <p style="font-size:12px; color:var(--text-2); margin-bottom:0.5rem; font-weight:500; letter-spacing:0.03em; text-transform:uppercase; font-family:'DM Mono',monospace;">Selecione o curso</p>
+      <div class="tab-controls" id="fe-course-btns">
+        <button class="tab-btn active" onclick="selectFECourse(4,this)">4 semestres</button>
+        <button class="tab-btn" onclick="selectFECourse(5,this)">5 semestres</button>
+        <button class="tab-btn" onclick="selectFECourse(6,this)">6 semestres</button>
+        <button class="tab-btn" onclick="selectFECourse(8,this)">8 semestres</button>
+        <button class="tab-btn" onclick="selectFECourse(10,this)">10 semestres</button>
+      </div>
+    </div>
+    <div id="fe-table"></div>
+  </section>
+
+  <!-- PROCESSO -->
+  <section id="processo">
+    <h2>Fluxo do processo <span class="badge">clique para detalhar</span></h2>
+
+    <div class="flow-wrap">
+      <div class="flow-steps">
+
+        <div class="flow-col">
+          <div class="flow-node" onclick="toggleDetail('d1')">
+            <div class="flow-node-num">01</div>
+            <div class="flow-node-title">Aluno ingressa</div>
+            <div class="flow-node-sub">Mês de ingresso define o ciclo</div>
+          </div>
+        </div>
+
+        <div class="flow-arrow">›</div>
+
+        <div class="flow-col">
+          <div class="flow-node" onclick="toggleDetail('d2')">
+            <div class="flow-node-num">02</div>
+            <div class="flow-node-title">Sede monta ensalamento</div>
+            <div class="flow-node-sub">Turmas pela sede</div>
+          </div>
+        </div>
+
+        <div class="flow-arrow">›</div>
+
+        <div class="flow-col">
+          <div class="flow-node purple" onclick="toggleDetail('d3')">
+            <div class="flow-node-num">03</div>
+            <div class="flow-node-title">Polo recebe</div>
+            <div class="flow-node-sub">Conferir e comunicar alunos</div>
+          </div>
+        </div>
+
+        <div class="flow-arrow">›</div>
+
+        <div class="flow-col">
+          <div class="flow-node coral" onclick="toggleDetail('d4')">
+            <div class="flow-node-num">04</div>
+            <div class="flow-node-title">Semestre em curso</div>
+            <div class="flow-node-sub">1 disc. por mês com a turma</div>
+          </div>
+        </div>
+
+        <div class="flow-arrow">›</div>
+
+        <div class="flow-col">
+          <div class="flow-node amber" onclick="toggleDetail('d5')">
+            <div class="flow-node-num">05</div>
+            <div class="flow-node-title">Fase extra</div>
+            <div class="flow-node-sub">Se não entrou em jan/jul</div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="flow-detail" id="d1">
+        <strong>Ingresso do aluno:</strong> O aluno pode ingressar em qualquer mês do ano. O mês de ingresso determina em qual ciclo semestral ele se insere — 1º ciclo (jan–jun) ou 2º ciclo (jul–dez). A partir do mês de ingresso, ele começa a cursar as disciplinas disponíveis naquele ciclo.
+      </div>
+      <div class="flow-detail" id="d2">
+        <strong>Ensalamento pela sede:</strong> A sede é responsável por organizar as turmas para todos os polos de forma centralizada. Os dias, horários e locais das aulas são definidos pelo próprio polo, de acordo com sua realidade e disponibilidade. Qualquer ajuste nas turmas deve ser solicitado à sede.
+      </div>
+      <div class="flow-detail" id="d3">
+        <strong>Recebimento pelo polo:</strong> O polo recebe o ensalamento completo e deve conferir as informações antes de comunicar os alunos. A orientação deve incluir: qual turma o aluno está, o horário das aulas e como acessar o ambiente virtual de aprendizagem.
+      </div>
+      <div class="flow-detail" id="d4">
+        <strong>Semestre em curso:</strong> Dentro do semestre, cada mês corresponde a uma disciplina. Alunos do mesmo ciclo que ingressaram em meses diferentes cursam juntos a disciplina do mês vigente. Veteranos (ciclo anterior) estão sempre em disciplinas diferentes dos novatos — turmas separadas.
+      </div>
+      <div class="flow-detail" id="d5">
+        <strong>Fase extra:</strong> Alunos que não ingressaram no início do ciclo (janeiro ou julho) não cursaram as disciplinas iniciais junto com a turma regular. Essas disciplinas são cursadas em uma fase extra ao final do curso. Para um curso de 4 semestres, isso seria uma fase 5. Quem ingressou em fevereiro tem 1 disciplina pendente; quem ingressou em junho tem 5.
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer style="background:#1C1C1C;border-top:3px solid #2E7D32;color:rgba(255,255,255,0.4);font-size:12px;text-align:center;padding:1.25rem;">
+  <img src="https://www.unifecaf.com.br/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Flogo-color-white.9126269b.webp&w=128&q=90" alt="UniFECAF" style="height:18px;width:auto;display:inline-block;vertical-align:middle;margin-right:8px;opacity:0.6;" onerror="this.style.display='none'">
+  UniFECAF · Ensino a Distância · Guia interno de ensalamento
+</footer>
+
+<script>
+  const MONTHS_1 = ['Jan','Fev','Mar','Abr','Mai','Jun'];
+  const MONTHS_2 = ['Jul','Ago','Set','Out','Nov','Dez'];
+  const INGRESSOS_1 = ['Jan','Fev','Mar','Abr','Mai','Jun'];
+  const INGRESSOS_2 = ['Jul','Ago','Set','Out','Nov','Dez'];
+
+  function semLabel(i, total) {
+    const months = i % 2 === 1 ? 'Jan–Jun' : 'Jul–Dez';
+    const last = i === total ? ' · conclusão' : '';
+    return i + 'º sem · ' + months + last;
+  }
+
+  function disc(n) { return '<span class="cell-active">Disc ' + n + '</span>'; }
+  function discC(n) { return '<span class="cell-active coral">Disc ' + n + '</span>'; }
+  function empty() { return '<span class="cell-empty">—</span>'; }
+
+  function renderSemTable(totalSems, semIdx) {
+    const isOdd = semIdx % 2 === 1;
+    const months = isOdd ? MONTHS_1 : MONTHS_2;
+    const isFirst = semIdx === 1;
+    const isLast = semIdx === totalSems;
+    const discsPerSem = 6;
+    const c1Start = (semIdx - 1) * discsPerSem + 1;
+
+    let html = '<div class="table-wrap"><table><thead><tr>';
+    html += '<th>' + (isFirst ? 'Ingresso' : 'Grupo') + '</th>';
+    months.forEach(m => html += '<th>' + m + '</th>');
+    html += '</tr></thead><tbody>';
+
+    if (isFirst) {
+      // ingresso rows: show triangle pattern
+      for (let r = 0; r < 6; r++) {
+        const label = 'Ing. ' + INGRESSOS_1[r].toLowerCase();
+        html += '<tr><td>' + label + '</td>';
+        for (let c = 0; c < 6; c++) {
+          html += '<td>' + (c >= r ? disc(c1Start + c) : empty()) + '</td>';
+        }
+        html += '</tr>';
+      }
+    } else {
+      // ciclo 1 row
+      const c1Label = isLast ? '1º ciclo — conclusão' : '1º ciclo (ing. jan–jun)';
+      html += '<tr><td>' + c1Label + '</td>';
+      for (let c = 0; c < 6; c++) html += '<td>' + disc(c1Start + c) + '</td>';
+      html += '</tr>';
+
+      // ciclo 2: offset by 1 semester
+      const c2SemIdx = semIdx - 1;
+      if (c2SemIdx >= 1) {
+        const c2Start = (c2SemIdx - 1) * discsPerSem + 1;
+        const c2IsLast = c2SemIdx === totalSems;
+        const c2Label = c2IsLast ? '2º ciclo — conclusão' : '2º ciclo (ing. jul–dez)';
+        html += '<tr><td>' + c2Label + '</td>';
+        for (let c = 0; c < 6; c++) html += '<td>' + discC(c2Start + c) + '</td>';
+        html += '</tr>';
+        if (isOdd && c2SemIdx === 1) {
+          // show novato entry rows for jul/ago
+          html += '<tr><td>Novatos ing. julho</td>';
+          for (let c = 0; c < 6; c++) html += '<td>' + discC(c + 1) + '</td>';
+          html += '</tr>';
+          html += '<tr><td>Novatos ing. agosto</td>';
+          html += '<td>' + empty() + '</td>';
+          for (let c = 1; c < 6; c++) html += '<td>' + discC(c + 1) + '</td>';
+          html += '</tr>';
+        }
+      }
+    }
+
+    html += '</tbody></table></div>';
+
+    if (isFirst) {
+      html += '<div class="highlight-note">Cada coluna = uma turma compartilhada. Ex: em março, alunos de jan, fev e mar cursam a mesma disciplina juntos.</div>';
+    } else if (semIdx === 2) {
+      html += '<div class="nota" style="margin-top:0.75rem"><span class="nota-icon">⚠</span>Veteranos e novatos cursam disciplinas diferentes — turmas sempre separadas entre os dois grupos.</div>';
+    } else if (isLast) {
+      html += '<div class="highlight-note">O 1º ciclo conclui o curso neste semestre. O 2º ciclo ainda tem mais semestres pela frente.</div>';
+    }
+
+    return html;
+  }
+
+  let currentCourse = 4;
+  let currentSem = 1;
+
+  function selectCourse(n, btn) {
+    currentCourse = n;
+    currentSem = 1;
+    document.querySelectorAll('#course-btns .tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderSemBtns();
+    renderCurrentSemTable();
+  }
+
+  function renderSemBtns() {
+    const el = document.getElementById('sem-btns');
+    let html = '';
+    for (let i = 1; i <= currentCourse; i++) {
+      const active = i === currentSem ? ' active' : '';
+      html += '<button class="tab-btn' + active + '" onclick="selectSem(' + i + ',this)">' + semLabel(i, currentCourse) + '</button>';
+    }
+    el.innerHTML = html;
+  }
+
+  function selectSem(i, btn) {
+    currentSem = i;
+    document.querySelectorAll('#sem-btns .tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderCurrentSemTable();
+  }
+
+  function renderCurrentSemTable() {
+    document.getElementById('sem-table').innerHTML = renderSemTable(currentCourse, currentSem);
+  }
+
+  // Fase extra
+  let currentFECourse = 4;
+
+  function selectFECourse(n, btn) {
+    currentFECourse = n;
+    document.querySelectorAll('#fe-course-btns .tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderFETable();
+  }
+
+  function renderFETable() {
+    const extraPhase = currentFECourse + 1;
+    const months = ['jan','fev','mar','abr','mai','jun'];
+    let html = '<div class="table-wrap"><table><thead><tr>';
+    html += '<th>Ingresso</th>';
+    for (let i = 1; i <= 5; i++) html += '<th>Mês ' + i + '</th>';
+    html += '<th>Total de discs.</th></tr></thead><tbody>';
+
+    for (let r = 0; r < 6; r++) {
+      const pending = r; // jan=0, fev=1, ...
+      html += '<tr><td>Ing. ' + months[r] + '</td>';
+      if (pending === 0) {
+        html += '<td colspan="5" style="color:#CBD5E1;font-size:12px;text-align:center;">Sem fase extra</td>';
+        html += '<td style="color:#0F6E56;font-weight:600;">0</td>';
+      } else {
+        for (let c = 0; c < 5; c++) {
+          html += '<td>' + (c < pending ? '<span class="cell-active amber">Disc ' + (c+1) + '</span>' : empty()) + '</td>';
+        }
+        html += '<td style="color:var(--amber);font-weight:600;">' + pending + '</td>';
+      }
+      html += '</tr>';
+    }
+    html += '</tbody></table></div>';
+    html += '<div class="highlight-note">Para este curso de ' + currentFECourse + ' semestres, a fase extra é a fase ' + extraPhase + '. Aplica-se da mesma forma para o 2º ciclo (ing. jul–dez).</div>';
+    document.getElementById('fe-table').innerHTML = html;
+  }
+
+  // Init
+  renderSemBtns();
+  renderCurrentSemTable();
+  renderFETable();
+
+  function toggleDetail(id) {
+    const el = document.getElementById(id);
+    const wasVisible = el.classList.contains('visible');
+    document.querySelectorAll('.flow-detail').forEach(d => d.classList.remove('visible'));
+    if (!wasVisible) el.classList.add('visible');
+  }
+
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('nav a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 80) current = s.id; });
+    navLinks.forEach(a => {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+    });
+  });
+</script>
+
+</body>
+</html>
